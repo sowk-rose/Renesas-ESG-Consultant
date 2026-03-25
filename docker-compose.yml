@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      RENESAS_SITE_REVIEW_URLS: ${RENESAS_SITE_REVIEW_URLS:-}
+      ESG_EXTRA_RSS_URLS: ${ESG_EXTRA_RSS_URLS:-}
+    volumes:
+      # Persist internal uploads on the host (same as local ./data/internal)
+      - ./data/internal:/app/data/internal
